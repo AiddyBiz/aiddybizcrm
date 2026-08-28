@@ -240,8 +240,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       updatePassword,
       sendPasswordReset,
       clearError: () => setError(null),
+      demoRole,
+      setDemoRole,
     }),
-    [session, profile, workspace, isLoading, error],
+    [session, effectiveProfile, workspace, isLoading, error, demoRole, setDemoRole],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
