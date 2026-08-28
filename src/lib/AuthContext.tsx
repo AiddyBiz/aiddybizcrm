@@ -211,11 +211,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (err) throw err;
   };
 
+  const effectiveProfile = useMemo<Profile | null>(() => {
+    if (!demoRole) return profile;
+    if (profile) return { ...profile, role: demoRole };
+    return {
+      id: session?.user?.id ?? "demo-user",
+      full_name: "Demo User",
+      role: demoRole,
+      workspace_id: null,
+    };
+  }, [profile, demoRole, session?.user?.id]);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       session,
       user: session?.user ?? null,
-      profile,
+      profile: effectiveProfile,
       workspace,
       isLoading,
       isAuthenticated: !!session,
