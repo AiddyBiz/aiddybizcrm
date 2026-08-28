@@ -45,7 +45,12 @@ interface AuthContextValue {
   updatePassword: (newPassword: string) => Promise<void>;
   sendPasswordReset: (email?: string) => Promise<void>;
   clearError: () => void;
+  /** Preview-only role override so demos can switch between roles. */
+  demoRole: AppRole | null;
+  setDemoRole: (role: AppRole | null) => void;
 }
+
+const DEMO_ROLE_KEY = "aiddybiz.demoRole";
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
@@ -76,6 +81,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [demoRole, setDemoRoleState] = useState<AppRole | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = window.localStorage.getItem(DEMO_ROLE_KEY) as AppRole | null;
+    if (saved === "SUPER_ADMIN" || saved === "WORKSPACE_ADMIN" || saved === "AGENT") {
+      setDemoRoleState(saved);
+    }
+  }, []);
+
+  const setDemoRole = useCallback((role: AppRole | null) => {
+    setDemoRoleState(role);
+    if (typeof window !== "undefined") {
+      if (role) window.localStorage.setItem(DEMO_ROLE_KEY, role);
+      else window.localStorage.removeItem(DEMO_ROLE_KEY);
+    }
+  }, []);
+
 
   const hydrate = useCallback(async (nextSession: Session | null) => {
     setSession(nextSession);
@@ -188,11 +211,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (err) throw err;
   };
 
+  const effectiveProfile = useMemo<Profile | null>(() => {
+    if (!demoRole) return profile;
+    if (profile) return { ...profile, role: demoRole };
+    return {
+      id: session?.user?.id ?? "demo-user",
+      full_name: "Demo User",
+      role: demoRole,
+      workspace_id: null,
+    };
+  }, [profile, demoRole, session?.user?.id]);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       session,
       user: session?.user ?? null,
-      profile,
+      profile: effectiveProfile,
       workspace,
       isLoading,
       isAuthenticated: !!session,
@@ -206,8 +240,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       updatePassword,
       sendPasswordReset,
       clearError: () => setError(null),
+      demoRole,
+      setDemoRole,
     }),
-    [session, profile, workspace, isLoading, error],
+    [session, effectiveProfile, workspace, isLoading, error, demoRole, setDemoRole],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
