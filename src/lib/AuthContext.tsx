@@ -81,6 +81,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [demoRole, setDemoRoleState] = useState<AppRole | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = window.localStorage.getItem(DEMO_ROLE_KEY) as AppRole | null;
+    if (saved === "SUPER_ADMIN" || saved === "WORKSPACE_ADMIN" || saved === "AGENT") {
+      setDemoRoleState(saved);
+    }
+  }, []);
+
+  const setDemoRole = useCallback((role: AppRole | null) => {
+    setDemoRoleState(role);
+    if (typeof window !== "undefined") {
+      if (role) window.localStorage.setItem(DEMO_ROLE_KEY, role);
+      else window.localStorage.removeItem(DEMO_ROLE_KEY);
+    }
+  }, []);
+
 
   const hydrate = useCallback(async (nextSession: Session | null) => {
     setSession(nextSession);
