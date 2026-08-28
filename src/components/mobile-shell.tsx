@@ -91,6 +91,7 @@ export function MobileShell({ title, children, action }: { title: string; childr
           <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">AiddyBiz</p>
           <h1 className="truncate text-base font-semibold leading-tight text-slate-900">{title}</h1>
         </div>
+        <RoleSwitcher />
         {action ?? (
           <>
             <button onClick={() => openGlobalSearch()} className="grid h-10 w-10 place-items-center rounded-md text-slate-700 hover:bg-slate-100"><Search className="h-5 w-5" /></button>
