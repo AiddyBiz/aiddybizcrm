@@ -45,7 +45,12 @@ interface AuthContextValue {
   updatePassword: (newPassword: string) => Promise<void>;
   sendPasswordReset: (email?: string) => Promise<void>;
   clearError: () => void;
+  /** Preview-only role override so demos can switch between roles. */
+  demoRole: AppRole | null;
+  setDemoRole: (role: AppRole | null) => void;
 }
+
+const DEMO_ROLE_KEY = "aiddybiz.demoRole";
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
