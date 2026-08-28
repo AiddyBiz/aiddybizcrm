@@ -11,6 +11,7 @@ import { ALL_STATUSES, type PipelineStatus } from "@/lib/pipeline";
 import { onQuickAdd, openQuickAdd, onGlobalSearch, openGlobalSearch, saveQuickAddEntry, type QuickAddType } from "@/lib/quick-add-store";
 import { useAuth } from "@/lib/AuthContext";
 import { useFeatures, type FeatureKey } from "@/lib/features";
+import { RoleSwitcher } from "@/components/role-switcher";
 
 type Tab = { to: string; label: string; icon: React.ComponentType<{ className?: string }>; feature?: FeatureKey; roles?: string[] };
 
