@@ -15,7 +15,6 @@ import { Route as SuperAdminRouteImport } from './routes/super-admin'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as ReferRouteImport } from './routes/refer'
 import { Route as RankingsRouteImport } from './routes/rankings'
-import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as LearningRouteImport } from './routes/learning'
@@ -56,11 +55,6 @@ const ReferRoute = ReferRouteImport.update({
 const RankingsRoute = RankingsRouteImport.update({
   id: '/rankings',
   path: '/rankings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -129,7 +123,6 @@ export interface FileRoutesByFullPath {
   '/learning': typeof LearningRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/projects': typeof ProjectsRoute
   '/rankings': typeof RankingsRoute
   '/refer': typeof ReferRoute
   '/subscription': typeof SubscriptionRoute
@@ -149,7 +142,6 @@ export interface FileRoutesByTo {
   '/learning': typeof LearningRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/projects': typeof ProjectsRoute
   '/rankings': typeof RankingsRoute
   '/refer': typeof ReferRoute
   '/subscription': typeof SubscriptionRoute
@@ -170,7 +162,6 @@ export interface FileRoutesById {
   '/learning': typeof LearningRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/projects': typeof ProjectsRoute
   '/rankings': typeof RankingsRoute
   '/refer': typeof ReferRoute
   '/subscription': typeof SubscriptionRoute
@@ -192,7 +183,6 @@ export interface FileRouteTypes {
     | '/learning'
     | '/notifications'
     | '/profile'
-    | '/projects'
     | '/rankings'
     | '/refer'
     | '/subscription'
@@ -212,7 +202,6 @@ export interface FileRouteTypes {
     | '/learning'
     | '/notifications'
     | '/profile'
-    | '/projects'
     | '/rankings'
     | '/refer'
     | '/subscription'
@@ -232,7 +221,6 @@ export interface FileRouteTypes {
     | '/learning'
     | '/notifications'
     | '/profile'
-    | '/projects'
     | '/rankings'
     | '/refer'
     | '/subscription'
@@ -253,7 +241,6 @@ export interface RootRouteChildren {
   LearningRoute: typeof LearningRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfileRoute: typeof ProfileRoute
-  ProjectsRoute: typeof ProjectsRoute
   RankingsRoute: typeof RankingsRoute
   ReferRoute: typeof ReferRoute
   SubscriptionRoute: typeof SubscriptionRoute
@@ -306,13 +293,6 @@ declare module '@tanstack/react-router' {
       path: '/rankings'
       fullPath: '/rankings'
       preLoaderRoute: typeof RankingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -405,7 +385,6 @@ const rootRouteChildren: RootRouteChildren = {
   LearningRoute: LearningRoute,
   NotificationsRoute: NotificationsRoute,
   ProfileRoute: ProfileRoute,
-  ProjectsRoute: ProjectsRoute,
   RankingsRoute: RankingsRoute,
   ReferRoute: ReferRoute,
   SubscriptionRoute: SubscriptionRoute,
